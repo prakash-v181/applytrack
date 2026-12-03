@@ -18,7 +18,7 @@ try {
   await connectDatabase();
   await RateLimit.createIndexes();
   await Application.createIndexes();
-  app.listen(port, () => {
+  app.listen(port, '0.0.0.0', () => {
     console.log(`ApplyTrack API listening on http://localhost:${port}`);
   });
 } catch {
