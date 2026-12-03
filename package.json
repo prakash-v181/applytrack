@@ -1,0 +1,17 @@
+{
+  "name": "applytrack",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ApplyTrack job application tracker",
+  "scripts": {
+    "setup": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix client",
+    "check": "npm run check --prefix client && npm run check --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

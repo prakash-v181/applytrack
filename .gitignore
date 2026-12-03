@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+client/.env
+server/.env
+server/.env.*
+!server/.env.example
+
+# Build output and local logs
+dist/
+build/
+client/dist/
+server/dist/
+*.log
+npm-debug.log*
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test and coverage output
+coverage/

@@ -1,0 +1,25 @@
+{
+  "name": "@applytrack/server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/app.test.js tests/application-model.test.js tests/application-validation.test.js tests/application-service.test.js tests/application-routes.test.js tests/auth-routes.test.js tests/authentication-middleware.test.js tests/database.test.js tests/jwt.test.js tests/login.test.js tests/password.test.js tests/rate-limit.test.js tests/registration-service.test.js tests/registration-validation.test.js tests/test-database-uri.test.js tests/user-model.test.js",
+    "test:integration": "node --test tests/authentication.integration.test.js",
+    "check": "node --check src/app.js && node --check src/server.js && node --check src/config/load-env.js && node --check src/config/database.js && node --check src/config/jwt.js && node --check src/config/authCookie.js && node --check src/config/trustedProxies.js && node --check src/config/testDatabaseUri.js && node --check src/check-database.js && node --check src/models/User.js && node --check src/models/RateLimit.js && node --check src/models/Application.js && node --check src/validators/registration.js && node --check src/validators/application.js && node --check src/services/password.js && node --check src/services/registration.js && node --check src/services/login.js && node --check src/services/applications.js && node --check src/services/jwt.js && node --check src/middleware/authenticate.js && node --check src/middleware/trustedBrowserRequest.js && node --check src/middleware/rateLimit.js && node --check src/routes/auth.js && node --check src/routes/applications.js && node --check tests/app.test.js && node --check tests/application-model.test.js && node --check tests/application-validation.test.js && node --check tests/application-service.test.js && node --check tests/application-routes.test.js && node --check tests/database.test.js && node --check tests/user-model.test.js && node --check tests/registration-validation.test.js && node --check tests/registration-service.test.js && node --check tests/password.test.js && node --check tests/login.test.js && node --check tests/jwt.test.js && node --check tests/authentication-middleware.test.js && node --check tests/auth-routes.test.js && node --check tests/authentication.integration.test.js && node --check tests/rate-limit.test.js && node --check tests/test-database-uri.test.js",
+    "db:check": "node src/check-database.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
