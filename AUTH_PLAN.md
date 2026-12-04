@@ -90,7 +90,7 @@ npm run build --prefix client
 npm run test:integration --prefix server
 ```
 
-The supplied verified results are backend tests 95 passed, frontend tests 18 passed, MongoDB integration tests 10 passed, backend syntax check passed, and frontend production build passed.
+Fresh verification on 2026-12-04: backend tests 96 passed, 0 failed, 0 skipped; frontend tests 21 passed across 3 files; backend syntax/check passed; and frontend production build passed with 50 modules transformed. All four commands exited 0. MongoDB integration tests were not run in this verification; the previously reported result is 10 passed, 0 failed.
 
 Unit and HTTP tests do not require MongoDB. Integration tests use only `MONGODB_TEST_URI`; its URI must explicitly target exactly `applytrack_test`, and the connection's database name is checked. The URI is not overridden, `MONGODB_URI` is never a fallback, and `dropDatabase()` is not used. Cleanup runs after the tests and deletes only test-created documents from the explicitly checked `users`, `request_rate_limits`, and `applications` collections. It preserves the database, collections, and indexes. Use a dedicated test database user restricted to `applytrack_test` with the data and index actions required by tests, including `find`, `insert`, `update`, `remove`, `createCollection`, and `createIndex`. Never run concurrent copies of the integration suite.
 

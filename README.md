@@ -6,7 +6,7 @@ ApplyTrack is a MERN job application tracker for individual job seekers. It uses
 
 - **Implemented:** account registration, login, logout, session restoration, protected dashboard, and application create, list, view, edit, and delete.
 - **Persistence and privacy:** applications are stored in MongoDB and associated with the authenticated user. Application reads, updates, and deletes are scoped to that user.
-- **Verified checks:** backend tests 95 passed; frontend tests 18 passed; MongoDB integration tests 10 passed; backend syntax check passed; frontend production build passed.
+- **Fresh checks (2026-12-04):** backend tests 96 passed, 0 failed, 0 skipped; frontend tests 21 passed across 3 files; backend syntax/check passed; frontend production build passed (50 modules transformed). All four commands exited 0. MongoDB integration tests were not run in this verification; the previously reported integration result is 10 passed, 0 failed.
 - **Verified in production:** the developer has tested registration, application CRUD, and session persistence after a page refresh.
 - **Deployed:** the frontend is hosted on Vercel and the backend is hosted on Render. The public GitHub repository is available. See the links below.
 - **Still pending:** production security and operations checks that have not been confirmed, including backup and restore, monitoring and alerting, and production rate-limit/proxy configuration review. Optional later features such as search, filters, and follow-up reminders are also not implemented.

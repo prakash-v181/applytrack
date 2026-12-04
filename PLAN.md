@@ -13,8 +13,8 @@ ApplyTrack helps an individual job seeker keep applications organized in one pri
 | Registration, login, logout, cookie sessions, and protected account routes | Complete |
 | Origin, Referer fallback, Fetch Metadata, JSON-only writes, credentialed CORS, and shared rate limits | Complete |
 | Protected dashboard and application create, list, view, edit, status update, and delete | Complete |
-| MongoDB CRUD integration and cross-user isolation verification | Complete; reported integration result: 10 passed, 0 failed |
-| Backend tests, frontend tests, backend syntax check, and frontend production build | Complete; latest reported results: 95 backend, 18 frontend tests passed |
+| MongoDB CRUD integration and cross-user isolation verification | Previously reported integration result: 10 passed, 0 failed; not rerun in the 2026-12-04 verification |
+| Backend tests, frontend tests, backend syntax check, and frontend production build | Fresh 2026-12-04 results: 96 backend and 21 frontend tests passed; syntax/check and build passed |
 | Production deployment and public GitHub publication | Complete; frontend on Vercel, backend on Render, public repository available |
 | Production registration, application CRUD, and session restoration after refresh | Developer-tested in production |
 | Production backup/restore, monitoring/alerting, and trusted-proxy/shared rate-limit review | Pending verification; do not claim production security review is complete |
@@ -110,11 +110,11 @@ Shared rate-limit entries use hashed keys, an atomic counter update, and an expi
 - Frontend component and API tests use Vitest: `npm test --prefix client`.
 - Backend syntax check: `npm run check --prefix server`.
 - Frontend production build: `npm run build --prefix client`.
-- MongoDB integration tests: `npm run test:integration --prefix server`. The reported verified result is 10 passed, 0 failed. Integration tests cover authentication persistence, unique email indexing, shared rate limiting, application CRUD, stored owner identity, and cross-user isolation.
+- MongoDB integration tests: `npm run test:integration --prefix server`. The previously reported result is 10 passed, 0 failed; they were not run in the 2026-12-04 verification. Integration tests cover authentication persistence, unique email indexing, shared rate limiting, application CRUD, stored owner identity, and cross-user isolation.
 
 The integration suite reads only `MONGODB_TEST_URI`, requires its path to name exactly `applytrack_test`, and verifies the connected database name. It never reads `server/.env`, uses `MONGODB_URI`, overrides the database name, or calls `dropDatabase()`. Cleanup runs after the suite and removes only test-created records from explicitly checked `users`, `request_rate_limits`, and `applications` collections. It preserves the database, collections, and indexes. Use a dedicated test account scoped to `applytrack_test` with the required data and index permissions. Do not run concurrent copies of the suite.
 
-Latest reported verification: backend tests 95 passed, frontend tests 18 passed, MongoDB integration tests 10 passed, backend syntax check passed, and frontend production build passed.
+Fresh verification on 2026-12-04: `npm test --prefix server` — 96 passed, 0 failed, 0 skipped (exit 0); `npm run check --prefix server` — passed (exit 0); `npm test --prefix client` — 21 passed across 3 test files (exit 0); `npm run build --prefix client` — passed, 50 modules transformed (exit 0). MongoDB integration tests were not run in this verification; the prior reported integration result remains 10 passed, 0 failed.
 
 ## Deployment and release status
 
