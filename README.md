@@ -7,7 +7,17 @@ ApplyTrack is a MERN job application tracker for individual job seekers. It uses
 - **Implemented:** account registration, login, logout, session restoration, protected dashboard, and application create, list, view, edit, and delete.
 - **Persistence and privacy:** applications are stored in MongoDB and associated with the authenticated user. Application reads, updates, and deletes are scoped to that user.
 - **Verified checks:** backend tests 95 passed; frontend tests 18 passed; MongoDB integration tests 10 passed; backend syntax check passed; frontend production build passed.
-- **Pending:** production deployment, public hosting, GitHub publication, and optional later features such as search, filters, and follow-up reminders.
+- **Verified in production:** the developer has tested registration, application CRUD, and session persistence after a page refresh.
+- **Deployed:** the frontend is hosted on Vercel and the backend is hosted on Render. The public GitHub repository is available. See the links below.
+- **Still pending:** production security and operations checks that have not been confirmed, including backup and restore, monitoring and alerting, and production rate-limit/proxy configuration review. Optional later features such as search, filters, and follow-up reminders are also not implemented.
+
+## Live demo and repository
+
+- **Live application:** [Open ApplyTrack](https://applytrack-ruby-xi.vercel.app)
+- **Backend health check:** [Check API health](https://applytrack-api-51cw.onrender.com/api/health)
+- **GitHub repository:** [prakash-v181/applytrack](https://github.com/prakash-v181/applytrack)
+- **Hosting:** Vercel serves the React frontend; Render runs the Express backend.
+- **Latest reported commit:** `101d725`
 
 ## Local setup
 
@@ -106,4 +116,6 @@ The integration database user should be restricted to `applytrack_test` and have
 
 ## Deployment and publication status
 
-ApplyTrack has not been deployed or published to GitHub. Before release, configure HTTPS, the production database and shared rate-limit store, exact frontend origin, trusted proxy addresses and network restrictions; then verify the deployed app and establish backups and operational monitoring. Do not call a deployment production-ready until those settings have been checked.
+ApplyTrack is deployed: Vercel hosts the frontend and Render hosts the backend. The source repository is public on GitHub. The developer has confirmed production registration, application create/view/edit/delete, and session persistence after refreshing the page.
+
+These confirmations do not establish that every production security and operations control has been reviewed. Backup and restore procedures, monitoring and alerting, and the deployed trusted-proxy and shared rate-limit configuration still need explicit verification. Do not treat those checks as complete based only on the successful deployment or feature tests.
