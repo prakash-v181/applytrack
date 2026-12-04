@@ -8,8 +8,10 @@ import {
   loginAccount,
   logoutAccount,
   registerAccount,
+  resolveApiBaseUrl,
   updateApplication,
 } from './api.js';
+import vercelConfig from '../../vercel.json';
 
 function response(status, body) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };
@@ -18,6 +20,36 @@ function response(status, body) {
 describe('authentication API requests', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(200, { user: { id: 'u1' } })));
+  });
+
+  it('uses relative API paths in production even if an absolute API URL is configured', () => {
+    expect(resolveApiBaseUrl({
+      production: true,
+      configuredBaseUrl: 'https://applytrack-api-51cw.onrender.com',
+    })).toBe('');
+  });
+
+  it('keeps the Vite proxy as the default local API base', () => {
+    expect(resolveApiBaseUrl({ production: false, configuredBaseUrl: undefined })).toBe('');
+    expect(resolveApiBaseUrl({ production: false, configuredBaseUrl: 'https://api.example.test/' }))
+      .toBe('https://api.example.test');
+  });
+
+  it('proxies API routes before falling back to the React SPA and disables API caching', () => {
+    expect(vercelConfig.rewrites).toEqual([
+      {
+        source: '/api/(.*)',
+        destination: 'https://applytrack-api-51cw.onrender.com/api/$1',
+      },
+      { source: '/(.*)', destination: '/index.html' },
+    ]);
+    expect(vercelConfig.headers).toContainEqual({
+      source: '/api/(.*)',
+      headers: [
+        { key: 'x-vercel-enable-rewrite-caching', value: '0' },
+        { key: 'Cache-Control', value: 'no-store' },
+      ],
+    });
   });
 
   it('includes credentials on session, registration, login, and logout requests', async () => {

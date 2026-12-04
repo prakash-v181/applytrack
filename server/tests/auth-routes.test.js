@@ -243,6 +243,38 @@ test('registration and logout accept only the exact configured Origin', async ()
   assert.equal(rejected.status, 403);
 });
 
+test('same-origin Vercel proxy registration passes browser checks and sets a secure production cookie', async () => {
+  const productionOrigin = 'https://applytrack-ruby-xi.vercel.app';
+  const previousOrigin = process.env.CLIENT_ORIGIN;
+  process.env.CLIENT_ORIGIN = productionOrigin;
+
+  try {
+    const app = makeApp({
+      cookieOptions: () => getAuthCookieOptions({ environment: 'production', sameSite: 'lax' }),
+    });
+    const response = await request(app)
+      .post('/api/auth/register')
+      .set('Origin', productionOrigin)
+      .set('Sec-Fetch-Site', 'same-origin')
+      .send({ name: user.name, email: user.email, password: 'valid-password-12' });
+    const cookie = response.headers['set-cookie']?.[0] || '';
+
+    assert.equal(response.status, 201);
+    assert.equal(response.headers['access-control-allow-origin'], productionOrigin);
+    assert.equal(response.headers['access-control-allow-credentials'], 'true');
+    assert.match(cookie, new RegExp(`^${AUTH_COOKIE_NAME}=`));
+    assert.match(cookie, /HttpOnly/);
+    assert.match(cookie, /; Secure/i);
+    assert.match(cookie, /Path=\//);
+    assert.match(cookie, /SameSite=Lax/);
+    assert.match(cookie, /Max-Age=900/);
+    assert.doesNotMatch(cookie, /; Domain=/i);
+  } finally {
+    if (previousOrigin === undefined) delete process.env.CLIENT_ORIGIN;
+    else process.env.CLIENT_ORIGIN = previousOrigin;
+  }
+});
+
 test('a valid Referer is accepted when Origin is absent', async () => {
   const app = makeApp();
   const response = await request(app).post('/api/auth/logout')

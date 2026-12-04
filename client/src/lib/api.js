@@ -1,4 +1,12 @@
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+export function resolveApiBaseUrl({
+  production = import.meta.env.PROD,
+  configuredBaseUrl = import.meta.env.VITE_API_BASE_URL,
+} = {}) {
+  if (production) return '';
+  return (configuredBaseUrl || '').replace(/\/$/, '');
+}
+
+const apiBaseUrl = resolveApiBaseUrl();
 
 export class ApiError extends Error {
   constructor(message, { status = 0, fields = {} } = {}) {
