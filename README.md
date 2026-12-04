@@ -17,7 +17,6 @@ ApplyTrack is a MERN job application tracker for individual job seekers. It uses
 - **Backend health check:** [Check API health](https://applytrack-api-51cw.onrender.com/api/health)
 - **GitHub repository:** [prakash-v181/applytrack](https://github.com/prakash-v181/applytrack)
 - **Hosting:** Vercel serves the React frontend; Render runs the Express backend.
-- **Latest known commit:** `e497335` — Update README with production deployment details.
 
 ## Local setup
 
