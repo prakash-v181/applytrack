@@ -15,7 +15,9 @@ ApplyTrack helps an individual job seeker keep applications organized in one pri
 | Protected dashboard and application create, list, view, edit, status update, and delete | Complete |
 | MongoDB CRUD integration and cross-user isolation verification | Complete; reported integration result: 10 passed, 0 failed |
 | Backend tests, frontend tests, backend syntax check, and frontend production build | Complete; latest reported results: 95 backend, 18 frontend tests passed |
-| Production deployment, public hosting, and GitHub publication | Pending; not claimed complete |
+| Production deployment and public GitHub publication | Complete; frontend on Vercel, backend on Render, public repository available |
+| Production registration, application CRUD, and session restoration after refresh | Developer-tested in production |
+| Production backup/restore, monitoring/alerting, and trusted-proxy/shared rate-limit review | Pending verification; do not claim production security review is complete |
 | Search, filters, and follow-up reminders | Later scope |
 
 ## Architecture
@@ -116,4 +118,6 @@ Latest reported verification: backend tests 95 passed, frontend tests 18 passed,
 
 ## Deployment and release status
 
-Deployment and GitHub publication are pending. Before public release, configure and verify HTTPS, production MongoDB and shared rate-limit storage, the exact frontend origin, trusted proxy addresses, network restrictions, backup/restore, and safe logging. Verify registration, login, refresh, application CRUD, and logout against the deployed environment. Do not describe the app as deployed or production-ready until these checks are complete.
+ApplyTrack is deployed with the frontend on [Vercel](https://applytrack-ruby-xi.vercel.app) and the backend on [Render](https://applytrack-api-51cw.onrender.com). The [public GitHub repository](https://github.com/prakash-v181/applytrack) is available. The backend health endpoint is https://applytrack-api-51cw.onrender.com/api/health. Latest known commit: `e497335` — Update README with production deployment details.
+
+The developer has tested production registration, application create/view/edit/delete, and session persistence after refreshing the page. Backup and restore, monitoring and alerting, and production trusted-proxy/shared rate-limit configuration still require explicit verification. Do not treat deployment or these feature checks as proof that every production security and operations control is complete.

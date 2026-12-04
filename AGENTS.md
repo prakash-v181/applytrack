@@ -6,8 +6,10 @@ Read [PLAN.md](PLAN.md), [AUTH_PLAN.md](AUTH_PLAN.md), and this guide before mak
 
 - ApplyTrack is a private job application tracker for individual job seekers.
 - Implemented: registration, login, logout, session restoration, protected dashboard, and per-user application create, list, view, edit, status update, and delete.
+- Deployed: frontend on Vercel at https://applytrack-ruby-xi.vercel.app; backend on Render at https://applytrack-api-51cw.onrender.com; public repository at https://github.com/prakash-v181/applytrack. Latest known commit: `e497335`.
+- Developer-tested in production: registration, application CRUD, and session persistence after refreshing the page.
+- Still unverified: backup and restore, monitoring and alerting, and production trusted-proxy/shared rate-limit configuration. Do not claim all production security checks are complete.
 - Later work unless approved: search, filters, follow-up reminders, uploads, and collaboration.
-- Deployment and GitHub publication are not complete. Do not describe the project as deployed or published until that has happened and been verified.
 - Explain user-facing behavior and project decisions in beginner-friendly English.
 
 ## Technology and architecture
